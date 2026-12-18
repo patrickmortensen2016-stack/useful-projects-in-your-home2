@@ -531,6 +531,95 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+/* ===== LIVE INTERNET PROJECT RESEARCH ===== */
+
+function addLiveResearch(project) {
+  const detail = document.getElementById("detail");
+  if (!detail || !project) return;
+
+  const research = document.createElement("section");
+  research.style.cssText = `
+    margin-top:20px;
+    padding:16px;
+    background:#172638;
+    border:1px solid #42d9ff;
+    border-radius:12px;
+    color:white;
+  `;
+
+  const heading = document.createElement("h2");
+  heading.textContent = "🌐 LIVE INTERNET RESEARCH";
+  research.appendChild(heading);
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Find tutorials, videos, code and component information for this exact project.";
+  research.appendChild(description);
+
+  const base = [
+    project.design,
+    project.source,
+    project.parts
+  ].filter(Boolean).join(" ");
+
+  const searches = [
+    ["Google tutorials", `how to build ${base}`],
+    ["YouTube build videos", `${base} DIY project tutorial`],
+    ["Instructables guides", `${base} electronics project`],
+    ["GitHub source code", `${project.design} ${project.parts} code`],
+    ["Bing project search", `${base} electronics DIY`],
+    ["Wiring diagrams", `${project.parts} wiring diagram tutorial`],
+    ["Datasheets and pinouts", `${project.parts} datasheet pinout`]
+  ];
+
+  const websites = [
+    ["Google", "https://www.google.com/search?q="],
+    ["YouTube", "https://www.youtube.com/results?search_query="],
+    ["Instructables", "https://www.instructables.com/search/?q="],
+    ["GitHub", "https://github.com/search?q="],
+    ["Bing", "https://www.bing.com/search?q="],
+    ["Google Images", "https://www.google.com/search?tbm=isch&q="],
+    ["Google", "https://www.google.com/search?q="]
+  ];
+
+  searches.forEach((item, index) => {
+    const link = document.createElement("a");
+    link.textContent = "🔎 " + item[0];
+    link.href = websites[index][1] + encodeURIComponent(item[1]);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.cssText = `
+      display:block;
+      padding:12px;
+      margin:8px 0;
+      background:#263b52;
+      color:#42d9ff;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:bold;
+    `;
+    research.appendChild(link);
+  });
+
+  const safety = document.createElement("p");
+  safety.textContent =
+    "SAFETY: Search results are not verified instructions. Use suitable low-voltage parts, check component ratings, and get adult help. Never dismantle mains-powered equipment or damaged batteries.";
+  safety.style.cssText = "color:#ffc66d;margin-top:16px;";
+  research.appendChild(safety);
+
+  detail.appendChild(research);
+}
+
+/* Connect research to the existing project selection */
+const originalShowDetail = showDetail;
+
+showDetail = function(project) {
+  originalShowDetail(project);
+  addLiveResearch(project);
+};
+
+/* ===== END LIVE INTERNET PROJECT RESEARCH ===== */
+
 start();
 
 </script>
